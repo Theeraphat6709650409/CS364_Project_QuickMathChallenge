@@ -45,7 +45,6 @@
     <string name="dialog_exit_message">The game is paused. If you leave now, this round will not be saved.</string>
     <string name="btn_resume">Keep playing</string>
     <string name="btn_exit">Leave</string>
-    <string name="toast_score_pending">Score stored temporarily; database integration is pending.</string>
     <string name="toast_score_failed">Could not save score. Please try again.</string>
     <string name="toast_invalid_game_settings">Could not start the game. Please try again.</string>
     <string name="dialog_exit_summary_message">If you leave now, this score will not be saved.</string>

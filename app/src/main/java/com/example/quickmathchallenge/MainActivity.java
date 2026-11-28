@@ -5,6 +5,8 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.view.KeyEvent;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CompoundButton;
@@ -55,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         initViews();
+        setupPlayerNameInput();
         setupSpinner();
         loadSavedSettings();   // ต้องทำก่อน setupListeners
         setupListeners();
@@ -69,6 +72,43 @@ public class MainActivity extends AppCompatActivity {
         swTheme = findViewById(R.id.swTheme);
         btnStartGame = findViewById(R.id.btnStartGame);
         btnHighScore = findViewById(R.id.btnHighScore);
+    }
+
+    // Keep the name field as free text. Only unmodified hardware digit keys
+    // use their numeric key code instead of a locale-dependent character.
+    private void setupPlayerNameInput() {
+        etPlayerName.setOnKeyListener((view, keyCode, event) -> {
+            if (!etPlayerName.isEnabled() || !event.hasNoModifiers()) return false;
+
+            int digit = digitFromKeyCode(keyCode);
+            if (digit < 0) return false;
+
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                Editable name = etPlayerName.getText();
+                int start = etPlayerName.getSelectionStart();
+                int end = etPlayerName.getSelectionEnd();
+                if (start < 0 || end < 0) start = end = name.length();
+                int left = Math.min(start, end);
+                int right = Math.max(start, end);
+                int oldLength = name.length();
+                name.replace(left, right, Integer.toString(digit));
+                int insertedLength = name.length() - oldLength + right - left;
+                etPlayerName.setSelection(left + Math.max(0, insertedLength));
+            }
+            // Consume the corresponding key-up as well, avoiding duplicate input.
+            return event.getAction() == KeyEvent.ACTION_DOWN
+                    || event.getAction() == KeyEvent.ACTION_UP;
+        });
+    }
+
+    private static int digitFromKeyCode(int keyCode) {
+        if (keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) {
+            return keyCode - KeyEvent.KEYCODE_0;
+        }
+        if (keyCode >= KeyEvent.KEYCODE_NUMPAD_0 && keyCode <= KeyEvent.KEYCODE_NUMPAD_9) {
+            return keyCode - KeyEvent.KEYCODE_NUMPAD_0;
+        }
+        return -1;
     }
 
     private void setupSpinner() {

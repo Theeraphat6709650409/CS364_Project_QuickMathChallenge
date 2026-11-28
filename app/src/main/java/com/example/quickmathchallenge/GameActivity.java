@@ -3,9 +3,15 @@ package com.example.quickmathchallenge;
 import android.content.Intent;
 import android.database.SQLException;
 import android.media.MediaPlayer;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.SystemClock;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.text.method.DigitsKeyListener;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
@@ -19,6 +25,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
@@ -27,6 +34,9 @@ public class GameActivity extends AppCompatActivity {
     private static final int OPERATOR_ADD = 0;
     private static final int OPERATOR_SUBTRACT = 1;
     private static final int OPERATOR_MULTIPLY = 2;
+    // Decimal input syntax, independent of the display language.
+    private static final int DECIMAL_RADIX = 10;
+    private static final char MINUS_SIGN = '-';
     private static final long MILLIS_PER_SECOND = TimeUnit.SECONDS.toMillis(1);
 
     // Bundle keys are internal identifiers, not localized UI text.
@@ -39,13 +49,6 @@ public class GameActivity extends AppCompatActivity {
     private static final String STATE_ANSWER = "answer";
     private static final String STATE_RATING = "rating";
     private static final String STATE_MUSIC_POSITION = "musicPosition";
-
-    // Keep the existing temporary queue contract for member 5.
-    private static final String PENDING_PREFS = "PendingGameScores";
-    private static final String KEY_PENDING_SCORES = "scores";
-    private static final String FIELD_NAME = "name";
-    private static final String FIELD_SCORE = "score";
-    private static final String FIELD_RATING = "rating";
 
     private final Random random = new Random();
     private String name, operatorSymbol;
@@ -67,6 +70,7 @@ public class GameActivity extends AppCompatActivity {
         super.onCreate(state);
         setContentView(R.layout.activity_game);
         bindViews();
+        configureAnswerInput();
         loadGameRules();
         if (!readGameSettings()) {
             Toast.makeText(this, R.string.toast_invalid_game_settings, Toast.LENGTH_SHORT).show();
@@ -108,6 +112,99 @@ public class GameActivity extends AppCompatActivity {
         ratingBar = findViewById(R.id.ratingBar);
         cardSummary = findViewById(R.id.cardSummary);
         cardQuestionStage = findViewById(R.id.cardQuestionStage);
+    }
+
+    @SuppressWarnings("deprecation") // Legacy overload for API 24–25.
+    private void configureAnswerInput() {
+        // Keep numberSigned from the existing XML and normalize digits from any
+        // supported Unicode decimal script before Android's numeric filter runs.
+        int inputType = etAnswer.getInputType();
+        InputFilter[] existingFilters = etAnswer.getFilters();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            etAnswer.setKeyListener(DigitsKeyListener.getInstance(Locale.US, true, false));
+        } else {
+            etAnswer.setKeyListener(DigitsKeyListener.getInstance(true, false));
+        }
+        etAnswer.setRawInputType(inputType);
+        InputFilter[] filters = new InputFilter[existingFilters.length + 1];
+        filters[0] = (source, start, end, dest, dstart, dend) -> normalizeDigits(source, start, end);
+        System.arraycopy(existingFilters, 0, filters, 1, existingFilters.length);
+        etAnswer.setFilters(filters);
+
+        // A hardware digit key may produce a different character in a Thai
+        // keyboard layout. Prefer the actual numeric key code when available.
+        etAnswer.setOnKeyListener((view, keyCode, event) -> {
+            if (!canEditAnswer() || !event.hasNoModifiers()) return false;
+            int digit = digitFromKeyCode(keyCode);
+            boolean minus = keyCode == KeyEvent.KEYCODE_MINUS
+                    || keyCode == KeyEvent.KEYCODE_NUMPAD_SUBTRACT;
+            if (digit < 0 && !minus) return false;
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                if (minus) {
+                    if (event.getRepeatCount() == 0) toggleAnswerSign();
+                } else insertAnswerText(Character.toString(Character.forDigit(digit, DECIMAL_RADIX)));
+            }
+            // Consume both down and up so the translated character is not inserted again.
+            return true;
+        });
+    }
+
+    // Return null if the input is unchanged, as required by InputFilter.
+    private static CharSequence normalizeDigits(CharSequence source, int start, int end) {
+        SpannableStringBuilder normalized = null;
+        for (int index = start; index < end; index++) {
+            char original = source.charAt(index);
+            int digit = Character.digit(original, DECIMAL_RADIX);
+            char replacement = digit >= 0 ? Character.forDigit(digit, DECIMAL_RADIX) : original;
+            if (original == '\u2212') replacement = MINUS_SIGN;
+            if (replacement != original) {
+                if (normalized == null) normalized = new SpannableStringBuilder(source, start, end);
+                int offset = index - start;
+                normalized.replace(offset, offset + 1, Character.toString(replacement));
+            }
+        }
+        return normalized;
+    }
+
+    private static int digitFromKeyCode(int keyCode) {
+        if (keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) {
+            return keyCode - KeyEvent.KEYCODE_0;
+        }
+        if (keyCode >= KeyEvent.KEYCODE_NUMPAD_0 && keyCode <= KeyEvent.KEYCODE_NUMPAD_9) {
+            return keyCode - KeyEvent.KEYCODE_NUMPAD_0;
+        }
+        return -1;
+    }
+
+    private boolean canEditAnswer() {
+        return !ended && !confirming && etAnswer.isEnabled();
+    }
+
+    private void insertAnswerText(CharSequence text) {
+        if (!canEditAnswer()) return;
+        Editable answer = etAnswer.getText();
+        int start = etAnswer.getSelectionStart();
+        int end = etAnswer.getSelectionEnd();
+        if (start < 0 || end < 0) start = end = answer.length();
+        int left = Math.min(start, end);
+        int right = Math.max(start, end);
+        int oldLength = answer.length();
+        answer.replace(left, right, text);
+        int insertedLength = answer.length() - oldLength + right - left;
+        etAnswer.setSelection(left + Math.max(0, insertedLength));
+    }
+
+    private void toggleAnswerSign() {
+        if (!canEditAnswer()) return;
+        Editable answer = etAnswer.getText();
+        if (answer.length() > 0 && answer.charAt(0) == MINUS_SIGN) {
+            answer.delete(0, 1);
+        } else if (answer.length() > 0 && answer.charAt(0) == '+') {
+            answer.replace(0, 1, Character.toString(MINUS_SIGN));
+        } else {
+            answer.insert(0, Character.toString(MINUS_SIGN));
+        }
+        etAnswer.setSelection(answer.length());
     }
 
     private void loadGameRules() {
@@ -314,7 +411,7 @@ public class GameActivity extends AppCompatActivity {
         startRound();
     }
 
-    // Member 5: replace this temporary persistence with the SQLite helper.
+    // Save the completed round directly to the member 5 SQLite database.
     private void saveScore() {
         if (!ended || confirming || !btnSaveScore.isEnabled()) return;
         btnSaveScore.setEnabled(false);

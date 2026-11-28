@@ -1,8 +1,36 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!--
+        ธีมหลักของแอป (เจ้าของไฟล์: คนที่ 2)
+        ใช้ตระกูล Theme.Material3.DayNight จึงสลับ Day/Night ได้ด้วย
+        AppCompatDelegate.setDefaultNightMode(...) ที่ MainActivity (คนที่ 3)
+        สีทุกตัวอ้างจาก @color/... ซึ่งมีสองชุด (values/ กับ values-night/) ระบบเลือกให้เอง
+    -->
     <style name="Base.Theme.QuickMathChallenge" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- สีหลัก: ปุ่ม, Switch, RadioButton, RatingBar -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+
+        <!-- พื้นหลังหน้าจอ และพื้นผิวการ์ด -->
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="colorSurface">@color/card_background</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <!-- สีตัวอักษรของ TextView / EditText / Spinner -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+
+        <!-- CardView ในทุกหน้าใช้สีการ์ดของธีม (ไม่ต้องกำหนดสีใน layout) -->
+        <item name="cardViewStyle">@style/Widget.QuickMath.CardView</item>
+    </style>
+
+    <style name="Widget.QuickMath.CardView" parent="CardView">
+        <item name="cardBackgroundColor">@color/card_background</item>
     </style>
 
     <style name="Theme.QuickMathChallenge" parent="Base.Theme.QuickMathChallenge" />

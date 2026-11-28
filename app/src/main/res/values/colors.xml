@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    ชุดสีโหมดกลางวัน (Day) — เจ้าของไฟล์: คนที่ 2
+    ชื่อสีเดียวกันถูก override ใน values-night/colors.xml ตอนเปิดโหมดกลางคืน
+    ในโค้ด/layout ให้อ้างชื่อสีเชิงความหมายด้านล่างนี้ (เช่น @color/text_primary)
+    ห้ามใส่รหัสสี hex ตรง ๆ ไม่งั้นสีจะไม่สลับตามธีม
+-->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- พื้นหลังหน้าจอและการ์ด -->
+    <color name="app_background">#FFF4F6FB</color>
+    <color name="card_background">#FFFFFFFF</color>
+
+    <!-- ตัวอักษร -->
+    <color name="text_primary">#FF1B1F2A</color>
+    <color name="text_secondary">#FF5B6475</color>
+
+    <!-- สีหลักของแอป (ปุ่ม, Switch, RadioButton, RatingBar) -->
+    <color name="accent">#FF4F46E5</color>
+    <color name="on_accent">#FFFFFFFF</color>
+
+    <!-- สีสถานะ ใช้ตอนตอบถูก/ผิด หรือข้อความแจ้งเตือน (ยังไม่ผูกกับ layout ใด) -->
+    <color name="answer_correct">#FF1B8A3C</color>
+    <color name="answer_wrong">#FFC62828</color>
+
+    <!-- เส้นคั่นรายการในหน้าสถิติ -->
+    <color name="divider">#1F000000</color>
 </resources>

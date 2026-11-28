@@ -1,7 +1,28 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!--
+        ไฟล์นี้ต้องมีเนื้อหาเหมือน values/themes.xml ทุกประการ (เจ้าของไฟล์: คนที่ 2)
+        เหตุผล: ไฟล์นี้มีอยู่เดิมจาก template ของ Android Studio ถ้าปล่อยให้ว่างจะไป override
+        Base.Theme.QuickMathChallenge ทั้งก้อนในโหมดกลางคืน ทำให้ธีมที่ตั้งไว้หายไป
+        ส่วนสีที่ต่างกันระหว่างกลางวัน/กลางคืนอยู่ใน values-night/colors.xml แล้ว
+        หากแก้ธีมใน values/themes.xml ให้แก้ไฟล์นี้ให้ตรงกันด้วย
+    -->
     <style name="Base.Theme.QuickMathChallenge" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="colorSurface">@color/card_background</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+
+        <item name="cardViewStyle">@style/Widget.QuickMath.CardView</item>
     </style>
 </resources>

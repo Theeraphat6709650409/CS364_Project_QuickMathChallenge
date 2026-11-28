@@ -47,6 +47,11 @@
     <string name="btn_resume">เล่นต่อ</string>
     <string name="btn_exit">ออก</string>
 
+    <string name="toast_score_pending">เก็บคะแนนชั่วคราวแล้ว รอเชื่อมต่อฐานข้อมูล</string>
+    <string name="toast_score_failed">บันทึกคะแนนไม่สำเร็จ กรุณาลองอีกครั้ง</string>
+    <string name="toast_invalid_game_settings">ไม่สามารถเริ่มเกมได้ กรุณาลองใหม่อีกครั้ง</string>
+    <string name="dialog_exit_summary_message">หากออกตอนนี้ คะแนนรอบนี้จะไม่ถูกบันทึก</string>
+
     <!-- ===== HighScoreActivity (คนที่ 5) ===== -->
     <string name="title_high_score">ตารางคะแนนสูงสุด</string>
     <!-- %1$d = อันดับ, %2$s = ชื่อ, %3$d = คะแนน, %4$d = จำนวนดาว -->

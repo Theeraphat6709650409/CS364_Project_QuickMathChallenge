@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Game rules shared by every language, theme and orientation (member 4). -->
+    <integer name="game_duration_seconds">30</integer>
+    <integer name="game_points_per_correct_answer">10</integer>
+    <integer name="game_min_operand">1</integer>
+    <!-- Timer refresh interval, not the round duration. -->
+    <integer name="game_timer_tick_ms">100</integer>
+</resources>

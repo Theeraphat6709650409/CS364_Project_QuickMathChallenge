@@ -1,25 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
 <!--
     ข้อความภาษาอังกฤษ (ค่าเริ่มต้น) — เจ้าของไฟล์: คนที่ 2
     ชื่อ string ทั้งหมดตั้งให้ตรงกับ layout ของคนที่ 1 และมีชุดสำหรับ Java ของคนที่ 3-5 ไว้แล้ว
     ห้ามลบ/เปลี่ยนชื่อ key เพราะ layout และ Java อ้างอิงอยู่ ถ้าต้องการข้อความใหม่ให้เพิ่มทั้ง
     values/strings.xml และ values-th/strings.xml คู่กันเสมอ
--->
+ -->
 <resources>
     <string name="app_name">Quick Math Challenge</string>
-
-    <!-- ===== MainActivity (คนที่ 3) ===== -->
+    <!--  ===== MainActivity (คนที่ 3) =====  -->
     <string name="hint_player_name">Player name</string>
     <string name="label_difficulty">Difficulty (Easy 1–10 · Medium 1–20 · Hard 1–50)</string>
     <string name="diff_easy">Easy</string>
     <string name="diff_medium">Medium</string>
     <string name="diff_hard">Hard</string>
     <string name="label_operator">Operator</string>
-    <!-- ลำดับ index ของ Spinner: 0 = บวก, 1 = ลบ, 2 = คูณ -->
+    <!--  ลำดับ index ของ Spinner: 0 = บวก, 1 = ลบ, 2 = คูณ  -->
     <string-array name="operator_entries">
-        <item>+  Addition</item>
-        <item>-  Subtraction</item>
-        <item>×  Multiplication</item>
+        <item>+ Addition</item>
+        <item>- Subtraction</item>
+        <item>× Multiplication</item>
     </string-array>
     <string name="switch_music">Background music</string>
     <string name="switch_night_theme">Night theme</string>
@@ -28,12 +26,11 @@
     <string name="default_player_name">Player</string>
     <string name="toast_name_empty">Please enter your player name</string>
     <string name="toast_press_back_again">Press back again to exit</string>
-
-    <!-- ===== GameActivity (คนที่ 4) ===== -->
+    <!--  ===== GameActivity (คนที่ 4) =====  -->
     <string name="timer_format">Time: %1$d s</string>
     <string name="score_format">Score: %1$d</string>
     <string name="sample_question">7 + 5 = ?</string>
-    <!-- %1$d = เลขตัวแรก, %2$s = เครื่องหมาย (+ - ×), %3$d = เลขตัวที่สอง -->
+    <!--  %1$d = เลขตัวแรก, %2$s = เครื่องหมาย (+ - ×), %3$d = เลขตัวที่สอง  -->
     <string name="question_format">%1$d %2$s %3$d = ?</string>
     <string name="hint_answer">Your answer</string>
     <string name="btn_submit">Submit</string>
@@ -48,21 +45,22 @@
     <string name="dialog_exit_message">The game is paused. If you leave now, this round will not be saved.</string>
     <string name="btn_resume">Keep playing</string>
     <string name="btn_exit">Leave</string>
-
     <string name="toast_score_pending">Score stored temporarily; database integration is pending.</string>
     <string name="toast_score_failed">Could not save score. Please try again.</string>
     <string name="toast_invalid_game_settings">Could not start the game. Please try again.</string>
     <string name="dialog_exit_summary_message">If you leave now, this score will not be saved.</string>
-
-    <!-- ===== HighScoreActivity (คนที่ 5) ===== -->
+    <!--  ===== HighScoreActivity (คนที่ 5) =====  -->
     <string name="title_high_score">High Scores</string>
-    <!-- %1$d = อันดับ, %2$s = ชื่อ, %3$d = คะแนน, %4$d = จำนวนดาว -->
+    <string name="btn_back">Back</string>
+    <!--  %1$d = อันดับ, %2$s = ชื่อ, %3$d = คะแนน, %4$d = จำนวนดาว  -->
     <string name="score_row_format">%1$d. %2$s — %3$d pts · %4$d ★</string>
     <string name="empty_high_score">No scores yet. Play a round first!</string>
     <string name="dialog_delete_title">Delete this score?</string>
-    <!-- %1$s = ชื่อ, %2$d = คะแนน -->
+    <!--  %1$s = ชื่อ, %2$d = คะแนน  -->
     <string name="dialog_delete_message">Delete the score of %1$s (%2$d points)? This cannot be undone.</string>
     <string name="btn_delete">Delete</string>
     <string name="btn_cancel">Cancel</string>
     <string name="toast_score_deleted">Score deleted</string>
+    <string name="toast_high_score_load_failed">Could not load scores. Please try again.</string>
+    <string name="toast_delete_failed">Could not delete score. Please try again.</string>
 </resources>

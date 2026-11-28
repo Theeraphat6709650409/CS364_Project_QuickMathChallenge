@@ -1,7 +1,7 @@
 package com.example.quickmathchallenge;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.database.SQLException;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -18,10 +18,6 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -322,21 +318,12 @@ public class GameActivity extends AppCompatActivity {
     private void saveScore() {
         if (!ended || confirming || !btnSaveScore.isEnabled()) return;
         btnSaveScore.setEnabled(false);
+        int stars = Math.round(Math.max(ratingBar.getStepSize(), ratingBar.getRating()));
         try {
-            SharedPreferences prefs = getSharedPreferences(PENDING_PREFS, MODE_PRIVATE);
-            String pending = prefs.getString(KEY_PENDING_SCORES, null);
-            JSONArray queue = pending == null ? new JSONArray() : new JSONArray(pending);
-            JSONObject item = new JSONObject();
-            item.put(FIELD_NAME, name);
-            item.put(FIELD_SCORE, score);
-            item.put(FIELD_RATING, Math.round(Math.max(ratingBar.getStepSize(), ratingBar.getRating())));
-            queue.put(item);
-            if (!prefs.edit().putString(KEY_PENDING_SCORES, queue.toString()).commit()) {
-                throw new IllegalStateException();
-            }
-            Toast.makeText(this, R.string.toast_score_pending, Toast.LENGTH_SHORT).show();
+            DatabaseHelper.getInstance(this).addScore(name, score, stars);
+            Toast.makeText(this, R.string.toast_score_saved, Toast.LENGTH_SHORT).show();
             finish();
-        } catch (JSONException | IllegalStateException | ClassCastException e) {
+        } catch (SQLException | IllegalArgumentException | IllegalStateException e) {
             btnSaveScore.setEnabled(true);
             Toast.makeText(this, R.string.toast_score_failed, Toast.LENGTH_SHORT).show();
         }

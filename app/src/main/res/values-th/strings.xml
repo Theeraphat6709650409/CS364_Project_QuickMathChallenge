@@ -2,22 +2,21 @@
 <!--
     ข้อความภาษาไทย (สลับอัตโนมัติตามภาษาของเครื่อง) — เจ้าของไฟล์: คนที่ 2
     key ต้องตรงกับ values/strings.xml ทุกตัว (ลำดับใน string-array ก็ต้องตรงกัน)
--->
+ -->
 <resources>
     <string name="app_name">คณิตคิดเร็ว</string>
-
-    <!-- ===== MainActivity (คนที่ 3) ===== -->
+    <!--  ===== MainActivity (คนที่ 3) =====  -->
     <string name="hint_player_name">ชื่อผู้เล่น</string>
     <string name="label_difficulty">ระดับความยาก (ง่าย 1–10 · ปานกลาง 1–20 · ยาก 1–50)</string>
     <string name="diff_easy">ง่าย</string>
     <string name="diff_medium">ปานกลาง</string>
     <string name="diff_hard">ยาก</string>
     <string name="label_operator">เครื่องหมายคำนวณ</string>
-    <!-- ลำดับ index ของ Spinner: 0 = บวก, 1 = ลบ, 2 = คูณ -->
+    <!--  ลำดับ index ของ Spinner: 0 = บวก, 1 = ลบ, 2 = คูณ  -->
     <string-array name="operator_entries">
-        <item>+  บวก</item>
-        <item>-  ลบ</item>
-        <item>×  คูณ</item>
+        <item>+ บวก</item>
+        <item>- ลบ</item>
+        <item>× คูณ</item>
     </string-array>
     <string name="switch_music">เพลงประกอบเกม</string>
     <string name="switch_night_theme">โหมดกลางคืน</string>
@@ -26,12 +25,11 @@
     <string name="default_player_name">ผู้เล่น</string>
     <string name="toast_name_empty">กรุณากรอกชื่อผู้เล่น</string>
     <string name="toast_press_back_again">กดปุ่มย้อนกลับอีกครั้งเพื่อออกจากแอป</string>
-
-    <!-- ===== GameActivity (คนที่ 4) ===== -->
+    <!--  ===== GameActivity (คนที่ 4) =====  -->
     <string name="timer_format">เวลา: %1$d วินาที</string>
     <string name="score_format">คะแนน: %1$d</string>
     <string name="sample_question">7 + 5 = ?</string>
-    <!-- %1$d = เลขตัวแรก, %2$s = เครื่องหมาย (+ - ×), %3$d = เลขตัวที่สอง -->
+    <!--  %1$d = เลขตัวแรก, %2$s = เครื่องหมาย (+ - ×), %3$d = เลขตัวที่สอง  -->
     <string name="question_format">%1$d %2$s %3$d = ?</string>
     <string name="hint_answer">คำตอบของคุณ</string>
     <string name="btn_submit">ส่งคำตอบ</string>
@@ -46,21 +44,22 @@
     <string name="dialog_exit_message">เกมหยุดชั่วคราวอยู่ หากออกตอนนี้ รอบนี้จะไม่ถูกบันทึก</string>
     <string name="btn_resume">เล่นต่อ</string>
     <string name="btn_exit">ออก</string>
-
     <string name="toast_score_pending">เก็บคะแนนชั่วคราวแล้ว รอเชื่อมต่อฐานข้อมูล</string>
     <string name="toast_score_failed">บันทึกคะแนนไม่สำเร็จ กรุณาลองอีกครั้ง</string>
     <string name="toast_invalid_game_settings">ไม่สามารถเริ่มเกมได้ กรุณาลองใหม่อีกครั้ง</string>
     <string name="dialog_exit_summary_message">หากออกตอนนี้ คะแนนรอบนี้จะไม่ถูกบันทึก</string>
-
-    <!-- ===== HighScoreActivity (คนที่ 5) ===== -->
+    <!--  ===== HighScoreActivity (คนที่ 5) =====  -->
     <string name="title_high_score">ตารางคะแนนสูงสุด</string>
-    <!-- %1$d = อันดับ, %2$s = ชื่อ, %3$d = คะแนน, %4$d = จำนวนดาว -->
+    <string name="btn_back">ย้อนกลับ</string>
+    <!--  %1$d = อันดับ, %2$s = ชื่อ, %3$d = คะแนน, %4$d = จำนวนดาว  -->
     <string name="score_row_format">%1$d. %2$s — %3$d คะแนน · %4$d ★</string>
     <string name="empty_high_score">ยังไม่มีคะแนน ลองเล่นสักรอบก่อนนะ!</string>
     <string name="dialog_delete_title">ลบคะแนนนี้?</string>
-    <!-- %1$s = ชื่อ, %2$d = คะแนน -->
+    <!--  %1$s = ชื่อ, %2$d = คะแนน  -->
     <string name="dialog_delete_message">ต้องการลบคะแนนของ %1$s (%2$d คะแนน) ใช่หรือไม่? ลบแล้วกู้คืนไม่ได้</string>
     <string name="btn_delete">ลบ</string>
     <string name="btn_cancel">ยกเลิก</string>
     <string name="toast_score_deleted">ลบคะแนนแล้ว</string>
+    <string name="toast_high_score_load_failed">โหลดคะแนนไม่สำเร็จ กรุณาลองอีกครั้ง</string>
+    <string name="toast_delete_failed">ลบคะแนนไม่สำเร็จ กรุณาลองอีกครั้ง</string>
 </resources>
